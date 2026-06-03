@@ -126,3 +126,27 @@ Kết quả gồm bảng top-k prediction, heatmap xác suất và visualization
 - Với `ViT-L/14`, embedding ảnh và text có kích thước 768 chiều.
 - Một số notebook có thể tải dataset/model từ internet, nên lần chạy đầu tiên sẽ mất thời gian hơn.
 
+## Giảm diff Git cho notebook
+
+Repo có script dọn notebook để tránh diff lớn do output, execution count và widget metadata từ Colab/Jupyter.
+
+Chạy trước khi commit hoặc push:
+
+```bash
+python3 scripts/clean_notebooks.py CLIP-Demo
+```
+
+Kiểm tra notebook nào sẽ bị dọn mà chưa ghi file:
+
+```bash
+python3 scripts/clean_notebooks.py --check CLIP-Demo
+```
+
+Script này:
+
+- xóa `outputs`
+- đưa `execution_count` về `null`
+- xóa `metadata.widgets`
+- xóa `colab.referenced_widgets`, `base_uri`, `height`, `outputId`
+
+Script không sửa nội dung code trong cell.
